@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kuliner Khas Serang - Agus Alvan J</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container-grid">
+        <!-- Header & Navigasi -->
+        <header class="header">
+            <div class="header-title">
+                <h2>Rekomendasi Wisata Alam Di Kota Serang</h2>
+                <p>Menikmati Surga Tersembunyi di Tanah Banten</p>
+            </div>
+            <nav class="nav-menu">
+                <a href="index.html">Beranda</a>
+                <a href="kuliner.html" class="active">Kuliner</a>
+                <a href="penginapan.html">Penginapan</a>
+                <a href="Tips.html">Tips Wisata</a>
+                <a href="kontak.html">Kontak</a>
+            </nav>
+        </header>
+
+        <!-- Sidebar Profil -->
+        <aside class="profil-box">
+            <h3>Profil Pembuat</h3>
+            <p><strong>Nama:</strong> Agus Alvan J</p>
+            <p><strong>NIM:</strong> 241011401037</p>
+            <p><strong>Prodi:</strong> Teknik Informatika</p>
+            <hr style="margin: 15px 0; border: 0; border-top: 1px solid #cbd5e1;">
+            <button id="btnSapa" class="btn-aksi">Sapa Pengunjung</button>
+        </aside>
+
+        <!-- Konten Utama: Kuliner -->
+        <main class="panel-box">
+            <h3>Kuliner Khas Sekitar Wisata Serang</h3>
+            <p class="panel-sub">Klik salah satu kartu kuliner untuk melihat foto dan informasinya.</p>
+
+            <div class="content-grid" style="margin-top: 18px;">
+                <div class="card" onclick="bukaInfo('rabeg-banten')">
+                    <div class="card-body">
+                        <span class="badge">Kuliner Legendaris</span>
+                        <h4>Rabeg Banten</h4>
+                        <p>Olahan daging berbumbu rempah khas Banten. <em>(Klik untuk lihat foto)</em></p>
+                    </div>
+                </div>
+
+                <div class="card" onclick="bukaInfo('sate-bandeng')">
+                    <div class="card-body">
+                        <span class="badge">Ikonik Serang</span>
+                        <h4>Sate Bandeng</h4>
+                        <p>Ikan bandeng tanpa duri berbumbu khas yang dipanggang. <em>(Klik untuk lihat foto)</em></p>
+                    </div>
+                </div>
+
+                <div class="card" onclick="bukaInfo('nasi-sumsum')">
+                    <div class="card-body">
+                        <span class="badge">Sarapan Tradisional</span>
+                        <h4>Nasi Sumsum</h4>
+                        <p>Nasi gurih rempah dengan sumsum khas Serang. <em>(Klik untuk lihat foto)</em></p>
+                    </div>
+                </div>
+
+                <div class="card" onclick="bukaInfo('emping-gipang')">
+                    <div class="card-body">
+                        <span class="badge">Oleh-Oleh</span>
+                        <h4>Emping Melinjo & Gipang</h4>
+                        <p>Camilan khas Banten untuk buah tangan. <em>(Klik untuk lihat foto)</em></p>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>&copy; 2026 Agus Alvan J - 241011401037 | Teknik Informatika</p>
+        </footer>
+    </div>
+
+    <!-- POP-UP MODAL INFO & FOTO -->
+    <div id="modalInfo" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="tutupInfo()">&times;</span>
+            <img id="infoGambar" src="" alt="Foto Detail" class="modal-foto">
+            <h3 id="infoJudul">Judul</h3>
+            <p id="infoDeskripsi" class="modal-desk">Deskripsi...</p>
+            <div class="modal-info">
+                <p id="infoBaris1"></p>
+                <p id="infoBaris2"></p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

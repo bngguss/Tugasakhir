@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pesona Alam Kota Serang - Agus Alvan J</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container-grid">
+        <!-- Header & Navigasi -->
+        <header class="header">
+            <div class="header-title">
+                <h2>Rekomendasi Wisata Alam Di Kota Serang</h2>
+                <p>Menikmati Surga Tersembunyi di Tanah Banten</p>
+            </div>
+            <nav class="nav-menu">
+                <a href="index.html" class="active">Beranda</a>
+                <a href="kuliner.html">Kuliner</a>
+                <a href="penginapan.html">Penginapan</a>
+                <a href="Tips.html">Tips Wisata</a>
+                <a href="kontak.html">Kontak</a>
+            </nav>
+        </header>
+
+        <!-- Sidebar Profil -->
+        <aside class="profil-box">
+            <h3>Profil Pembuat</h3>
+            <p><strong>Nama:</strong> Agus Alvan J</p>
+            <p><strong>NIM:</strong> 241011401037</p>
+            <p><strong>Prodi:</strong> Teknik Informatika</p>
+            <hr style="margin: 15px 0; border: 0; border-top: 1px solid #cbd5e1;">
+            <button id="btnSapa" class="btn-aksi">Sapa Pengunjung</button>
+        </aside>
+
+        <!-- Konten Utama: Grid Wisata -->
+        <main class="content-grid">
+
+            <!-- Kartu 1: Destinasi Utama -->
+            <div class="card card-utama" onclick="bukaDetail('pantai-anyer')">
+                <div class="card-img">
+                    <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80" alt="Pantai Anyer">
+                </div>
+                <div class="card-body">
+                    <span class="badge">Destinasi Utama</span>
+                    <h4>Pantai Anyer & Carita</h4>
+                    <p>Menikmati hamparan pasir putih dan matahari terbenam. <em>(Klik untuk detail & video)</em></p>
+                </div>
+            </div>
+
+            <!-- Kartu 2 -->
+            <div class="card" onclick="bukaDetail('gunung-karang')">
+                <div class="card-img">
+                    <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=600&q=80" alt="Gunung Karang">
+                </div>
+                <div class="card-body">
+                    <h4>Gunung Karang</h4>
+                    <p>Wisata pegunungan sejuk khas Banten. <em>(Klik untuk detail & video)</em></p>
+                </div>
+            </div>
+
+            <!-- Kartu 3 -->
+            <div class="card" onclick="bukaDetail('curug-cigumawang')">
+                <div class="card-img">
+                    <img src="https://images.unsplash.com/photo-1432405972618-c60b0225b8f9?auto=format&fit=crop&w=600&q=80" alt="Air Terjun Cigumawang">
+                </div>
+                <div class="card-body">
+                    <h4>Air Terjun Cigumawang</h4>
+                    <p>Keindahan air terjun asri Padarincang. <em>(Klik untuk detail & video)</em></p>
+                </div>
+            </div>
+
+            <!-- Kartu 4 -->
+            <div class="card" onclick="bukaDetail('rawa-dano')">
+                <div class="card-img">
+                    <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=600&q=80" alt="Rawa Dano">
+                </div>
+                <div class="card-body">
+                    <h4>Rawa Dano</h4>
+                    <p>Cagar alam danau vulkanik purba. <em>(Klik untuk detail & video)</em></p>
+                </div>
+            </div>
+
+            <!-- Kartu 5 -->
+            <div class="card" onclick="bukaDetail('pulau-sangiang')">
+                <div class="card-img">
+                    <img src="https://images.unsplash.com/photo-1544644181-1484b3fdfc62?auto=format&fit=crop&w=600&q=80" alt="Pulau Sangiang">
+                </div>
+                <div class="card-body">
+                    <h4>Pulau Sangiang</h4>
+                    <p>Surga snorkeling di Selat Sunda. <em>(Klik untuk detail & video)</em></p>
+                </div>
+            </div>
+
+            <!-- Kartu 6 -->
+            <div class="card" onclick="bukaDetail('curug-leuwi-bumi')">
+                <div class="card-img">
+                    <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=600&q=80" alt="Curug Leuwi Bumi">
+                </div>
+                <div class="card-body">
+                    <h4>Curug Leuwi Bumi</h4>
+                    <p>Kolam alami dan tebing batu eksotis. <em>(Klik untuk detail & video)</em></p>
+                </div>
+            </div>
+
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>&copy; 2026 Agus Alvan J - 241011401037 | Teknik Informatika</p>
+        </footer>
+    </div>
+
+    <!-- POP-UP MODAL WISATA (VIDEO + DETAIL) -->
+    <div id="modalWisata" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="tutupDetail()">&times;</span>
+
+            <div class="modal-video-box">
+                <video id="modalVideo" controls>
+                    <source id="modalVideoSource" src="" type="video/mp4">
+                    Browser Anda tidak mendukung pemutar video HTML5.
+                </video>
+            </div>
+
+            <h3 id="modalJudul">Judul Wisata</h3>
+            <p id="modalDeskripsi" class="modal-desk">Deskripsi singkat...</p>
+            <div class="modal-info">
+                <p>📍 <strong>Lokasi:</strong> <span id="modalLokasi">-</span></p>
+                <p>⏰ <strong>Jam Operasional:</strong> <span id="modalJam">-</span></p>
+                <p>🎟️ <strong>Harga Tiket:</strong> <span id="modalTiket">-</span></p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

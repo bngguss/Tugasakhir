@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kontak - Agus Alvan J</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container-grid">
+        <!-- Header & Navigasi -->
+        <header class="header">
+            <div class="header-title">
+                <h2>Rekomendasi Wisata Alam Di Kota Serang</h2>
+                <p>Menikmati Surga Tersembunyi di Tanah Banten</p>
+            </div>
+            <nav class="nav-menu">
+                <a href="index.html">Beranda</a>
+                <a href="kuliner.html">Kuliner</a>
+                <a href="penginapan.html">Penginapan</a>
+                <a href="Tips.html">Tips Wisata</a>
+                <a href="kontak.html" class="active">Kontak</a>
+            </nav>
+        </header>
+
+        <!-- Sidebar Profil -->
+        <aside class="profil-box">
+            <h3>Profil Pembuat</h3>
+            <p><strong>Nama:</strong> Agus Alvan J</p>
+            <p><strong>NIM:</strong> 241011401037</p>
+            <p><strong>Prodi:</strong> Teknik Informatika</p>
+            <hr style="margin: 15px 0; border: 0; border-top: 1px solid #cbd5e1;">
+            <button id="btnSapa" class="btn-aksi">Sapa Pengunjung</button>
+        </aside>
+
+        <!-- Konten Utama: Form Kontak -->
+        <main class="panel-box">
+            <h3>Kontak & Saran Wisata</h3>
+            <p class="panel-sub">Kirim pesan atau rekomendasi tempat wisata alam di Kota Serang.</p>
+
+            <form id="formKontak" action="https://formspree.io/f/xbgylybl" method="POST" class="form-kontak">
+                <div>
+                    <label for="nama">Nama</label>
+                    <input type="text" id="nama" name="nama" required placeholder="Masukkan nama Anda">
+                </div>
+
+                <div>
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" required placeholder="nama@email.com">
+                </div>
+
+                <div>
+                    <label for="pesan">Pesan</label>
+                    <textarea id="pesan" name="message" rows="4" required placeholder="Tulis pesan atau saran Anda..."></textarea>
+                </div>
+
+                <button type="submit" id="btnKirim" class="btn-aksi" style="max-width: 180px;">Kirim Pesan</button>
+                <p id="statusKirim" style="display: none; margin-top: 12px; font-weight: 600;"></p>
+            </form>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>&copy; 2026 Agus Alvan J - 241011401037 | Teknik Informatika</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        const formKontak = document.getElementById('formKontak');
+        const btnKirim = document.getElementById('btnKirim');
+        const statusKirim = document.getElementById('statusKirim');
+
+        if (formKontak) {
+            formKontak.addEventListener('submit', async function (event) {
+                event.preventDefault();
+
+                const nama = document.getElementById('nama').value.trim();
+                const formData = new FormData(formKontak);
+                const isLocalFile = window.location.protocol === 'file:';
+
+                btnKirim.disabled = true;
+                btnKirim.textContent = 'Mengirim...';
+                statusKirim.style.display = 'none';
+
+                try {
+                    if (isLocalFile) {
+                        await fetch(formKontak.action, {
+                            method: formKontak.method,
+                            body: formData,
+                            mode: 'no-cors'
+                        });
+
+                        statusKirim.style.display = 'block';
+                        statusKirim.style.color = '#15803d';
+                        statusKirim.textContent = 'Terima kasih, ' + nama + '! Pesan Anda sudah terkirim.';
+                        formKontak.reset();
+                    } else {
+                        const res = await fetch(formKontak.action, {
+                            method: formKontak.method,
+                            body: formData,
+                            headers: { 'Accept': 'application/json' }
+                        });
+
+                        if (res.ok) {
+                            statusKirim.style.display = 'block';
+                            statusKirim.style.color = '#15803d';
+                            statusKirim.textContent = 'Terima kasih, ' + nama + '! Pesan Anda sudah terkirim.';
+                            formKontak.reset();
+                        } else {
+                            statusKirim.style.display = 'block';
+                            statusKirim.style.color = '#b91c1c';
+                            statusKirim.textContent = 'Pengiriman gagal. Silakan coba lagi.';
+                        }
+                    }
+                } catch (err) {
+                    statusKirim.style.display = 'block';
+                    statusKirim.style.color = '#b91c1c';
+                    statusKirim.textContent = 'Gagal mengirim pesan. Periksa koneksi internet Anda.';
+                } finally {
+                    btnKirim.disabled = false;
+                    btnKirim.textContent = 'Kirim Pesan';
+                }
+            });
+        }
+    </script>
+</body>
+</html>

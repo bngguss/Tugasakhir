@@ -1,0 +1,326 @@
+/* === RESET & DASAR === */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #f1f5f9;
+    color: #1e293b;
+    line-height: 1.6;
+}
+
+/* === LAYOUT GRID UTAMA === */
+.container-grid {
+    display: grid;
+    grid-template-areas:
+        "header header"
+        "sidebar main"
+        "footer footer";
+    grid-template-columns: 260px 1fr;
+    gap: 20px;
+    max-width: 1200px;
+    margin: 20px auto;
+    padding: 0 15px;
+}
+
+/* === HEADER === */
+.header {
+    grid-area: header;
+    background: linear-gradient(135deg, #0f766e, #0d9488);
+    color: white;
+    padding: 25px 30px;
+    border-radius: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.header-title h2 {
+    font-size: 1.5rem;
+    margin-bottom: 4px;
+}
+
+.nav-menu {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.nav-menu a {
+    color: white;
+    text-decoration: none;
+    padding: 8px 14px;
+    border-radius: 6px;
+    font-weight: 500;
+    font-size: 0.95rem;
+    transition: background 0.3s;
+}
+
+.nav-menu a:hover,
+.nav-menu a.active {
+    background-color: rgba(255, 255, 255, 0.22);
+}
+
+/* === SIDEBAR === */
+.profil-box {
+    grid-area: sidebar;
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+    height: fit-content;
+}
+
+.profil-box h3 {
+    color: #0f766e;
+    margin-bottom: 12px;
+    font-size: 1.2rem;
+}
+
+.profil-box p {
+    margin-bottom: 8px;
+    font-size: 0.95rem;
+}
+
+.btn-aksi {
+    width: 100%;
+    padding: 10px 16px;
+    background-color: #0d9488;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background 0.3s;
+}
+
+.btn-aksi:hover {
+    background-color: #0f766e;
+}
+
+/* === KONTEN UTAMA === */
+.content-grid {
+    grid-area: main;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 20px;
+}
+
+.panel-box {
+    grid-area: main;
+    background: white;
+    padding: 24px;
+    border-radius: 12px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+}
+
+.panel-box h3 {
+    color: #0f766e;
+    margin-bottom: 4px;
+}
+
+.panel-sub {
+    color: #64748b;
+    font-size: 0.92rem;
+}
+
+.card {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+    cursor: pointer;
+    transition: transform 0.25s, box-shadow 0.25s;
+    border: 1px solid #f1f5f9;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+}
+
+.card-img img {
+    width: 100%;
+    height: 170px;
+    object-fit: cover;
+}
+
+.card-body {
+    padding: 16px;
+}
+
+.badge {
+    display: inline-block;
+    background: #ccfbf1;
+    color: #0f766e;
+    font-size: 0.75rem;
+    font-weight: bold;
+    padding: 3px 8px;
+    border-radius: 4px;
+    margin-bottom: 8px;
+}
+
+.card-body h4 {
+    margin-bottom: 6px;
+    color: #0f172a;
+}
+
+.card-body p {
+    font-size: 0.9rem;
+    color: #475569;
+}
+
+/* === FORM KONTAK === */
+.form-kontak {
+    margin-top: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    max-width: 520px;
+}
+
+.form-kontak label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+.form-kontak input,
+.form-kontak textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 0.95rem;
+}
+
+/* === FOOTER === */
+.footer {
+    grid-area: footer;
+    text-align: center;
+    padding: 18px;
+    background: #1e293b;
+    color: #cbd5e1;
+    border-radius: 12px;
+    font-size: 0.9rem;
+}
+
+/* === MODAL POP-UP === */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 999;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.65);
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+}
+
+.modal-content {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    max-width: 550px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    position: relative;
+    animation: fadeEffect 0.25s ease-out;
+}
+
+@keyframes fadeEffect {
+    from {
+        opacity: 0;
+        transform: scale(0.96);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.close-btn {
+    position: absolute;
+    top: 10px;
+    right: 16px;
+    font-size: 1.8rem;
+    font-weight: bold;
+    cursor: pointer;
+    color: #64748b;
+    line-height: 1;
+}
+
+.close-btn:hover {
+    color: #0f172a;
+}
+
+.modal-video-box {
+    margin-top: 10px;
+    margin-bottom: 15px;
+}
+
+.modal-video-box video {
+    width: 100%;
+    max-height: 280px;
+    border-radius: 8px;
+    background: #000;
+    object-fit: cover;
+}
+
+.modal-foto {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-top: 8px;
+    margin-bottom: 12px;
+}
+
+.modal-desk {
+    margin: 8px 0 15px;
+    color: #334155;
+    font-size: 0.95rem;
+}
+
+.modal-info {
+    background: #f8fafc;
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    border: 1px solid #e2e8f0;
+}
+
+.modal-info p {
+    margin-bottom: 5px;
+}
+
+/* === RESPONSIVE === */
+@media (max-width: 850px) {
+    .container-grid {
+        grid-template-areas:
+            "header"
+            "sidebar"
+            "main"
+            "footer";
+        grid-template-columns: 1fr;
+    }
+
+    .header {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .nav-menu {
+        justify-content: center;
+    }
+}

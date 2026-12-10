@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Penginapan di Kota Serang - Agus Alvan J</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container-grid">
+        <!-- Header & Navigasi -->
+        <header class="header">
+            <div class="header-title">
+                <h2>Rekomendasi Wisata Alam Di Kota Serang</h2>
+                <p>Menikmati Surga Tersembunyi di Tanah Banten</p>
+            </div>
+            <nav class="nav-menu">
+                <a href="index.html">Beranda</a>
+                <a href="kuliner.html">Kuliner</a>
+                <a href="penginapan.html" class="active">Penginapan</a>
+                <a href="Tips.html">Tips Wisata</a>
+                <a href="kontak.html">Kontak</a>
+            </nav>
+        </header>
+
+        <!-- Sidebar Profil -->
+        <aside class="profil-box">
+            <h3>Profil Pembuat</h3>
+            <p><strong>Nama:</strong> Agus Alvan J</p>
+            <p><strong>NIM:</strong> 241011401037</p>
+            <p><strong>Prodi:</strong> Teknik Informatika</p>
+            <hr style="margin: 15px 0; border: 0; border-top: 1px solid #cbd5e1;">
+            <button id="btnSapa" class="btn-aksi">Sapa Pengunjung</button>
+        </aside>
+
+        <!-- Konten Utama: Penginapan / Hotel di Kota Serang -->
+        <main class="panel-box">
+            <h3>Rekomendasi Penginapan & Hotel di Kota Serang</h3>
+            <p class="panel-sub">Klik salah satu kartu hotel untuk melihat foto dan info tempat beristirahat.</p>
+
+            <div class="content-grid" style="margin-top: 18px;">
+                <div class="card" onclick="bukaInfo('aston-serang')">
+                    <div class="card-body">
+                        <span class="badge">Hotel Bintang 4</span>
+                        <h4>Aston Serang Hotel & Convention Center</h4>
+                        <p>Penginapan nyaman di Kota Serang dengan fasilitas lengkap. <em>(Klik untuk lihat foto)</em></p>
+                    </div>
+                </div>
+
+                <div class="card" onclick="bukaInfo('horison-ratu-serang')">
+                    <div class="card-body">
+                        <span class="badge">Nyaman & Terjangkau</span>
+                        <h4>Horison Ultima Ratu Serang</h4>
+                        <p>Suasana tenang dan akses mudah di Kota Serang. <em>(Klik untuk lihat foto)</em></p>
+                    </div>
+                </div>
+
+                <div class="card" onclick="bukaInfo('hotel-nunia-taman-sari')">
+                    <div class="card-body">
+                        <span class="badge">Pilihan Menginap</span>
+                        <h4>Hotel Nunia Taman Sari</h4>
+                        <p>Opsi penginapan untuk beristirahat di area Kota Serang. <em>(Klik untuk lihat foto)</em></p>
+                    </div>
+                </div>
+
+                <div class="card" onclick="bukaInfo('hotel-flamingo')">
+                    <div class="card-body">
+                        <span class="badge">Tempat Istirahat</span>
+                        <h4>Hotel Flamingo</h4>
+                        <p>Pilihan akomodasi untuk singgah dan beristirahat. <em>(Klik untuk lihat foto)</em></p>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>&copy; 2026 Agus Alvan J - 241011401037 | Teknik Informatika</p>
+        </footer>
+    </div>
+
+    <!-- POP-UP MODAL INFO & FOTO -->
+    <div id="modalInfo" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="tutupInfo()">&times;</span>
+            <img id="infoGambar" src="" alt="Foto Detail" class="modal-foto">
+            <h3 id="infoJudul">Judul</h3>
+            <p id="infoDeskripsi" class="modal-desk">Deskripsi...</p>
+            <div class="modal-info">
+                <p id="infoBaris1"></p>
+                <p id="infoBaris2"></p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
